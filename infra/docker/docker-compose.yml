@@ -1,0 +1,135 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: healthcare-postgres
+    environment:
+      POSTGRES_DB: healthcare_platform
+      POSTGRES_USER: healthcare
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-secure_password_change_in_production}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U healthcare -d healthcare_platform"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - healthcare-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: healthcare-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - healthcare-network
+
+  backend:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.backend
+    container_name: healthcare-backend
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      DATABASE_URL: postgresql://healthcare:${DB_PASSWORD:-secure_password_change_in_production}@postgres:5432/healthcare_platform?schema=public
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET:-your-super-secret-jwt-key-min-32-chars}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-your-super-secret-refresh-key-min-32-chars}
+      JWT_EXPIRES_IN: 15m
+      JWT_REFRESH_EXPIRES_IN: 7d
+      BCRYPT_ROUNDS: 12
+      CORS_ORIGIN: http://localhost:5173
+      LOG_LEVEL: debug
+      SWAGGER_ENABLED: "true"
+      RATE_LIMIT_MAX: 100
+      RATE_LIMIT_WINDOW: 60000
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-32-char-encryption-key-here!!}
+      ENCRYPTION_IV: ${ENCRYPTION_IV:-16-char-iv-here!}
+    ports:
+      - "3000:3000"
+    volumes:
+      - ../../packages/backend:/app/packages/backend
+      - ../../packages/shared-types:/app/packages/shared-types
+      - ../../packages/shared-utils:/app/packages/shared-utils
+      - ../../packages/shared-constants:/app/packages/shared-constants
+      - ../../packages/database:/app/packages/database
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - healthcare-network
+    command: npm run dev
+
+  frontend:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.frontend
+    container_name: healthcare-frontend
+    environment:
+      VITE_API_URL: http://localhost:3000
+    ports:
+      - "5173:5173"
+    volumes:
+      - ../../packages/frontend:/app/packages/frontend
+      - ../../packages/shared-types:/app/packages/shared-types
+      - ../../packages/shared-utils:/app/packages/shared-utils
+      - ../../packages/shared-constants:/app/packages/shared-constants
+    depends_on:
+      - backend
+    networks:
+      - healthcare-network
+    command: npm run dev
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: healthcare-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@healthcare.local
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - postgres
+    networks:
+      - healthcare-network
+
+  redis-commander:
+    image: ghcr.io/joeferner/redis-commander:latest
+    container_name: healthcare-redis-commander
+    environment:
+      REDIS_HOSTS: local:redis:6379
+      HTTP_USER: admin
+      HTTP_PASSWORD: admin
+    ports:
+      - "8081:8081"
+    depends_on:
+      - redis
+    networks:
+      - healthcare-network
+
+volumes:
+  postgres_data:
+  redis_data:
+  pgadmin_data:
+
+networks:
+  healthcare-network:
+    driver: bridge
