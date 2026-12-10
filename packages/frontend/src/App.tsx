@@ -21,6 +21,7 @@ import { InventoryPage } from '@/pages/inventory/InventoryPage';
 import { ReportsPage } from '@/pages/reports/ReportsPage';
 import { SettingsPage } from '@/pages/settings/SettingsPage';
 import { ProfilePage } from '@/pages/profile/ProfilePage';
+import { WardsPage } from '@/pages/wards/WardsPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 
@@ -81,6 +82,7 @@ function AppRoutes() {
         <Route path="/billing" element={<BillingPage />} />
         <Route path="/inventory" element={<InventoryPage />} />
         <Route path="/reports" element={<ReportsPage />} />
+        <Route path="/wards" element={<WardsPage />} />
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="/profile" element={<ProfilePage />} />
       </Route>

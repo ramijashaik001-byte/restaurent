@@ -396,3 +396,27 @@ export const reportApi = {
 
   exportReport: (type: string, params?: any) => api.post(`/reports/export/${type}`, params),
 };
+
+export const wardApi = {
+  list: (params?: any) => api.get('/wards', params),
+
+  get: (id: string) => api.get(`/wards/${id}`),
+
+  create: (data: any) => api.post('/wards', data),
+
+  update: (id: string, data: any) => api.patch(`/wards/${id}`, data),
+
+  delete: (id: string) => api.delete(`/wards/${id}`),
+
+  getBeds: (wardId: string) => api.get(`/wards/${wardId}/beds`),
+
+  createBed: (wardId: string, data: any) => api.post(`/wards/${wardId}/beds`, data),
+
+  bulkCreateBeds: (wardId: string, data: any) => api.post(`/wards/${wardId}/beds/bulk`, data),
+
+  updateBed: (wardId: string, bedId: string, data: any) => api.patch(`/wards/${wardId}/beds/${bedId}`, data),
+
+  deleteBed: (wardId: string, bedId: string) => api.delete(`/wards/${wardId}/beds/${bedId}`),
+
+  getStats: () => api.get('/wards/stats/overview'),
+};
