@@ -552,3 +552,19 @@ export const familyHistoryApi = {
 
   getStats: () => api.get('/family-history/stats/overview'),
 };
+
+export const healthcareProviderApi = {
+  list: (params?: any) => api.get('/healthcare-providers', params),
+
+  search: (q: string, params?: any) => api.get('/healthcare-providers/search', { q, ...params }),
+
+  get: (id: string) => api.get(`/healthcare-providers/${id}`),
+
+  create: (data: any) => api.post('/healthcare-providers', data),
+
+  update: (id: string, data: any) => api.patch(`/healthcare-providers/${id}`, data),
+
+  delete: (id: string) => api.delete(`/healthcare-providers/${id}`),
+
+  getStats: () => api.get('/healthcare-providers/stats/overview'),
+};

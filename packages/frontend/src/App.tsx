@@ -28,6 +28,7 @@ import { ImmunizationsPage } from '@/pages/immunizations/ImmunizationsPage';
 import { ReferralsPage } from '@/pages/referrals/ReferralsPage';
 import { TelemedicinePage } from '@/pages/telemedicine/TelemedicinePage';
 import { FamilyHistoryPage } from '@/pages/family-history/FamilyHistoryPage';
+import { HealthcareProvidersPage } from '@/pages/healthcare-providers/HealthcareProvidersPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 
@@ -95,6 +96,7 @@ function AppRoutes() {
         <Route path="/referrals" element={<ReferralsPage />} />
         <Route path="/telemedicine" element={<TelemedicinePage />} />
         <Route path="/family-history" element={<FamilyHistoryPage />} />
+        <Route path="/healthcare-providers" element={<HealthcareProvidersPage />} />
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="/profile" element={<ProfilePage />} />
       </Route>

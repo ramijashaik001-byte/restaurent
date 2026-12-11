@@ -29,6 +29,7 @@ import {
   Send,
   Video,
   Users as UsersIcon,
+  Building,
 } from 'lucide-react';
 import { cn } from '@/utils/cn';
 import { useState } from 'react';
@@ -47,6 +48,7 @@ const navigation = [
   { name: 'Referrals', href: '/referrals', icon: Send, roles: ['SUPER_ADMIN', 'ADMIN', 'DOCTOR', 'NURSE'] },
   { name: 'Telemedicine', href: '/telemedicine', icon: Video, roles: ['SUPER_ADMIN', 'ADMIN', 'DOCTOR', 'NURSE'] },
   { name: 'Family History', href: '/family-history', icon: UsersIcon, roles: ['SUPER_ADMIN', 'ADMIN', 'DOCTOR', 'NURSE'] },
+  { name: 'Healthcare Providers', href: '/healthcare-providers', icon: Building, roles: ['SUPER_ADMIN', 'ADMIN'] },
   { name: 'Pharmacy', href: '/pharmacy', icon: Pill, roles: ['SUPER_ADMIN', 'ADMIN', 'PHARMACIST', 'DOCTOR'] },
   { name: 'Laboratory', href: '/laboratory', icon: FlaskConical, roles: ['SUPER_ADMIN', 'ADMIN', 'LAB_TECHNICIAN', 'DOCTOR'] },
   { name: 'Imaging', href: '/imaging', icon: Scan, roles: ['SUPER_ADMIN', 'ADMIN', 'DOCTOR'] },
