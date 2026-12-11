@@ -474,3 +474,23 @@ export const medicalRecordsApi = {
 
   getStats: () => api.get('/medical-records/stats/overview'),
 };
+
+export const immunizationApi = {
+  list: (params?: any) => api.get('/immunizations', params),
+
+  getByPatient: (patientId: string, params?: any) => api.get(`/immunizations/patient/${patientId}`, params),
+
+  getDue: (params?: any) => api.get('/immunizations/due', params),
+
+  getOverdue: (params?: any) => api.get('/immunizations/overdue', params),
+
+  get: (id: string) => api.get(`/immunizations/${id}`),
+
+  create: (data: any) => api.post('/immunizations', data),
+
+  update: (id: string, data: any) => api.patch(`/immunizations/${id}`, data),
+
+  delete: (id: string) => api.delete(`/immunizations/${id}`),
+
+  getStats: () => api.get('/immunizations/stats/overview'),
+};

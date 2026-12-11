@@ -24,6 +24,7 @@ import { ProfilePage } from '@/pages/profile/ProfilePage';
 import { WardsPage } from '@/pages/wards/WardsPage';
 import { ClinicalNotesPage } from '@/pages/clinical-notes/ClinicalNotesPage';
 import { MedicalRecordsPage } from '@/pages/medical-records/MedicalRecordsPage';
+import { ImmunizationsPage } from '@/pages/immunizations/ImmunizationsPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 
@@ -87,6 +88,7 @@ function AppRoutes() {
         <Route path="/wards" element={<WardsPage />} />
         <Route path="/clinical-notes" element={<ClinicalNotesPage />} />
         <Route path="/medical-records" element={<MedicalRecordsPage />} />
+        <Route path="/immunizations" element={<ImmunizationsPage />} />
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="/profile" element={<ProfilePage />} />
       </Route>
