@@ -26,6 +26,7 @@ import { ClinicalNotesPage } from '@/pages/clinical-notes/ClinicalNotesPage';
 import { MedicalRecordsPage } from '@/pages/medical-records/MedicalRecordsPage';
 import { ImmunizationsPage } from '@/pages/immunizations/ImmunizationsPage';
 import { ReferralsPage } from '@/pages/referrals/ReferralsPage';
+import { TelemedicinePage } from '@/pages/telemedicine/TelemedicinePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 
@@ -91,6 +92,7 @@ function AppRoutes() {
         <Route path="/medical-records" element={<MedicalRecordsPage />} />
         <Route path="/immunizations" element={<ImmunizationsPage />} />
         <Route path="/referrals" element={<ReferralsPage />} />
+        <Route path="/telemedicine" element={<TelemedicinePage />} />
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="/profile" element={<ProfilePage />} />
       </Route>

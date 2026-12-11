@@ -27,6 +27,7 @@ import {
   FileText,
   Shield,
   Send,
+  Video,
 } from 'lucide-react';
 import { cn } from '@/utils/cn';
 import { useState } from 'react';
@@ -43,6 +44,7 @@ const navigation = [
   { name: 'Medical Records', href: '/medical-records', icon: FileText, roles: ['SUPER_ADMIN', 'ADMIN', 'DOCTOR', 'NURSE'] },
   { name: 'Immunizations', href: '/immunizations', icon: Shield, roles: ['SUPER_ADMIN', 'ADMIN', 'DOCTOR', 'NURSE'] },
   { name: 'Referrals', href: '/referrals', icon: Send, roles: ['SUPER_ADMIN', 'ADMIN', 'DOCTOR', 'NURSE'] },
+  { name: 'Telemedicine', href: '/telemedicine', icon: Video, roles: ['SUPER_ADMIN', 'ADMIN', 'DOCTOR', 'NURSE'] },
   { name: 'Pharmacy', href: '/pharmacy', icon: Pill, roles: ['SUPER_ADMIN', 'ADMIN', 'PHARMACIST', 'DOCTOR'] },
   { name: 'Laboratory', href: '/laboratory', icon: FlaskConical, roles: ['SUPER_ADMIN', 'ADMIN', 'LAB_TECHNICIAN', 'DOCTOR'] },
   { name: 'Imaging', href: '/imaging', icon: Scan, roles: ['SUPER_ADMIN', 'ADMIN', 'DOCTOR'] },

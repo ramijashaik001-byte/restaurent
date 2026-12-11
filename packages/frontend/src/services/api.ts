@@ -514,3 +514,25 @@ export const referralApi = {
 
   getStats: () => api.get('/referrals/stats/overview'),
 };
+
+export const telemedicineApi = {
+  list: (params?: any) => api.get('/telemedicine', params),
+
+  getToday: (params?: any) => api.get('/telemedicine/today', params),
+
+  getUpcoming: (params?: any) => api.get('/telemedicine/upcoming', params),
+
+  get: (id: string) => api.get(`/telemedicine/${id}`),
+
+  create: (data: any) => api.post('/telemedicine', data),
+
+  update: (id: string, data: any) => api.patch(`/telemedicine/${id}`, data),
+
+  start: (id: string, data?: any) => api.post(`/telemedicine/${id}/start`, data),
+
+  end: (id: string, data?: any) => api.post(`/telemedicine/${id}/end`, data),
+
+  cancel: (id: string, reason: string) => api.post(`/telemedicine/${id}/cancel`, { reason }),
+
+  getStats: () => api.get('/telemedicine/stats/overview'),
+};
