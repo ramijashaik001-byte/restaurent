@@ -458,3 +458,19 @@ export const clinicalNotesApi = {
 
   getStats: () => api.get('/clinical-notes/stats/overview'),
 };
+
+export const medicalRecordsApi = {
+  list: (params?: any) => api.get('/medical-records', params),
+
+  getByPatient: (patientId: string, params?: any) => api.get(`/medical-records/patient/${patientId}`, params),
+
+  get: (id: string) => api.get(`/medical-records/${id}`),
+
+  create: (data: any) => api.post('/medical-records', data),
+
+  update: (id: string, data: any) => api.patch(`/medical-records/${id}`, data),
+
+  delete: (id: string) => api.delete(`/medical-records/${id}`),
+
+  getStats: () => api.get('/medical-records/stats/overview'),
+};

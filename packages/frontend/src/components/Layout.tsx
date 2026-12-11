@@ -38,6 +38,7 @@ const navigation = [
   { name: 'Admissions', href: '/admissions', icon: Bed, roles: ['SUPER_ADMIN', 'ADMIN', 'DOCTOR', 'NURSE', 'RECEPTIONIST'] },
   { name: 'Wards', href: '/wards', icon: Building2, roles: ['SUPER_ADMIN', 'ADMIN', 'DOCTOR', 'NURSE', 'RECEPTIONIST'] },
   { name: 'Clinical Notes', href: '/clinical-notes', icon: FileText, roles: ['SUPER_ADMIN', 'ADMIN', 'DOCTOR', 'NURSE'] },
+  { name: 'Medical Records', href: '/medical-records', icon: FileText, roles: ['SUPER_ADMIN', 'ADMIN', 'DOCTOR', 'NURSE'] },
   { name: 'Pharmacy', href: '/pharmacy', icon: Pill, roles: ['SUPER_ADMIN', 'ADMIN', 'PHARMACIST', 'DOCTOR'] },
   { name: 'Laboratory', href: '/laboratory', icon: FlaskConical, roles: ['SUPER_ADMIN', 'ADMIN', 'LAB_TECHNICIAN', 'DOCTOR'] },
   { name: 'Imaging', href: '/imaging', icon: Scan, roles: ['SUPER_ADMIN', 'ADMIN', 'DOCTOR'] },
