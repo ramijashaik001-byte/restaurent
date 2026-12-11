@@ -536,3 +536,19 @@ export const telemedicineApi = {
 
   getStats: () => api.get('/telemedicine/stats/overview'),
 };
+
+export const familyHistoryApi = {
+  list: (params?: any) => api.get('/family-history', params),
+
+  getByPatient: (patientId: string, params?: any) => api.get(`/family-history/patient/${patientId}`, params),
+
+  get: (id: string) => api.get(`/family-history/${id}`),
+
+  create: (data: any) => api.post('/family-history', data),
+
+  update: (id: string, data: any) => api.patch(`/family-history/${id}`, data),
+
+  delete: (id: string) => api.delete(`/family-history/${id}`),
+
+  getStats: () => api.get('/family-history/stats/overview'),
+};
