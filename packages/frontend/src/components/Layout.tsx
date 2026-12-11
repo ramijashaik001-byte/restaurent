@@ -24,6 +24,7 @@ import {
   Bell,
   ChevronDown,
   Building2,
+  FileText,
 } from 'lucide-react';
 import { cn } from '@/utils/cn';
 import { useState } from 'react';
@@ -36,6 +37,7 @@ const navigation = [
   { name: 'Appointments', href: '/appointments', icon: Calendar, roles: ['*'] },
   { name: 'Admissions', href: '/admissions', icon: Bed, roles: ['SUPER_ADMIN', 'ADMIN', 'DOCTOR', 'NURSE', 'RECEPTIONIST'] },
   { name: 'Wards', href: '/wards', icon: Building2, roles: ['SUPER_ADMIN', 'ADMIN', 'DOCTOR', 'NURSE', 'RECEPTIONIST'] },
+  { name: 'Clinical Notes', href: '/clinical-notes', icon: FileText, roles: ['SUPER_ADMIN', 'ADMIN', 'DOCTOR', 'NURSE'] },
   { name: 'Pharmacy', href: '/pharmacy', icon: Pill, roles: ['SUPER_ADMIN', 'ADMIN', 'PHARMACIST', 'DOCTOR'] },
   { name: 'Laboratory', href: '/laboratory', icon: FlaskConical, roles: ['SUPER_ADMIN', 'ADMIN', 'LAB_TECHNICIAN', 'DOCTOR'] },
   { name: 'Imaging', href: '/imaging', icon: Scan, roles: ['SUPER_ADMIN', 'ADMIN', 'DOCTOR'] },
