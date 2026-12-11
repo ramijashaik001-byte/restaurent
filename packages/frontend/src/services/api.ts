@@ -494,3 +494,23 @@ export const immunizationApi = {
 
   getStats: () => api.get('/immunizations/stats/overview'),
 };
+
+export const referralApi = {
+  list: (params?: any) => api.get('/referrals', params),
+
+  getByPatient: (patientId: string, params?: any) => api.get(`/referrals/patient/${patientId}`, params),
+
+  get: (id: string) => api.get(`/referrals/${id}`),
+
+  create: (data: any) => api.post('/referrals', data),
+
+  update: (id: string, data: any) => api.patch(`/referrals/${id}`, data),
+
+  accept: (id: string, data?: any) => api.post(`/referrals/${id}/accept`, data),
+
+  reject: (id: string, responseNotes: string) => api.post(`/referrals/${id}/reject`, { responseNotes }),
+
+  complete: (id: string, data?: any) => api.post(`/referrals/${id}/complete`, data),
+
+  getStats: () => api.get('/referrals/stats/overview'),
+};

@@ -19,6 +19,7 @@ import { surgeryRoutes } from './surgeries';
 import { clinicalNotesRoutes } from './clinical-notes';
 import { medicalRecordsRoutes } from './medical-records';
 import { immunizationRoutes } from './immunizations';
+import { referralRoutes } from './referrals';
 import { healthRoutes } from './health';
 
 export async function registerRoutes(app: FastifyInstance): Promise<void> {
@@ -43,4 +44,5 @@ export async function registerRoutes(app: FastifyInstance): Promise<void> {
   await app.register(clinicalNotesRoutes, { prefix: '/clinical-notes' });
   await app.register(medicalRecordsRoutes, { prefix: '/medical-records' });
   await app.register(immunizationRoutes, { prefix: '/immunizations' });
+  await app.register(referralRoutes, { prefix: '/referrals' });
 }
