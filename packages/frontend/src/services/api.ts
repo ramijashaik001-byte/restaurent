@@ -420,3 +420,25 @@ export const wardApi = {
 
   getStats: () => api.get('/wards/stats/overview'),
 };
+
+export const surgeryApi = {
+  list: (params?: any) => api.get('/surgeries', params),
+
+  getToday: (params?: any) => api.get('/surgeries/today', params),
+
+  getUpcoming: (params?: any) => api.get('/surgeries/upcoming', params),
+
+  get: (id: string) => api.get(`/surgeries/${id}`),
+
+  create: (data: any) => api.post('/surgeries', data),
+
+  update: (id: string, data: any) => api.patch(`/surgeries/${id}`, data),
+
+  start: (id: string, data?: any) => api.post(`/surgeries/${id}/start`, data),
+
+  complete: (id: string, data: any) => api.post(`/surgeries/${id}/complete`, data),
+
+  cancel: (id: string, reason: string) => api.patch(`/surgeries/${id}/cancel`, { reason }),
+
+  getStats: () => api.get('/surgeries/stats/overview'),
+};
